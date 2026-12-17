@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><link rel="preload" as="image" href="intro.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff" href="font.woff" crossorigin><title>乐梦之境 · 毛绒抓抓机</title><meta name="description" content="今天，会抓到什么样的快乐？每轮三次机会，带走你的快乐收据。">
+<style>@font-face{font-family:Lemoon;src:url(font.woff);font-weight:bold;font-display:swap}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;display:grid;place-items:center;background:white;height:100vh;height:100dvh;font-family:Arial,"PingFang SC",sans-serif;color:#66321c;overflow:hidden}
+main{position:relative;aspect-ratio:9/16;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);container-type:inline-size;user-select:none;overflow:hidden}
+canvas,#cover,#overlay,#poster{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;cursor:pointer;position:absolute;border:0;background:transparent;color:inherit;padding:0}
+[hidden]{display:none!important}
+#go{left:26%;top:73%;width:48%;height:10%;border-radius:4cqw;animation:pulse 2s infinite}#go:active,#grab:active{background:#32150640}
+@keyframes pulse{50%{box-shadow:0 0 4cqw #ffb54f80,inset 0 0 2cqw #ffc76e55}}
+#grab{right:5%;bottom:10%;width:26%;height:14%;border-radius:50%;touch-action:none}
+#mute{z-index:4;top:0;right:1%;width:13%;height:5.3%;background:white;display:grid;place-items:center}
+#mute svg{width:40%}
+#note{position:absolute;top:27%;left:50%;transform:translateX(-50%);max-width:95%;width:max-content;text-align:center;padding:2.3cqw 4cqw;background:#fff4dc;color:#66321c;border:1px solid #66321c;border-radius:2cqw;box-shadow:0 4px 15px #46200124;font:bold 3.6cqw sans-serif;pointer-events:none}
+#overlay{background:white;touch-action:pinch-zoom;perspective:1500px}
+#flip{position:absolute;left:7.7%;width:84.6%;bottom:2.3%;aspect-ratio:9/16;transition:transform .65s;transform-style:preserve-3d;box-shadow:0 3px 16px #50210022}
+#flip img{width:100%;height:100%;position:absolute;inset:0;backface-visibility:hidden;object-fit:contain;background:white}
+#back,.turn{transform:rotateY(180deg)}
+#caption{margin:2.5% 6%;padding-right:14%;font-size:5.7cqw;line-height:1.6}#caption span{display:block;font-size:3.65cqw}
+#close{top:0;right:14%;width:12%;height:8%;font-size:8cqw}
+#poster{height:auto;user-select:auto;touch-action:auto;animation:print .9s ease-out}
+@keyframes print{from{clip-path:inset(0 0 92%)}to{clip-path:inset(0)}}
+#actions button{bottom:2%;height:7%;border-radius:2.5cqw;font:bold 4cqw sans-serif;border:2px solid #66321c}#save{left:7%;width:44%;background:#66321c;color:#fff4dc}#again{right:7%;width:39%}
+#tip{position:absolute;top:26.8%;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;font:700 3.35cqw/1.5 Lemoon,Arial,sans-serif;color:#66321C;background:#fff4dcf5;padding:.35cqw 2.4cqw;border-radius:1cqw}
+
+#lever,#crane,#toys{pointer-events:none;position:absolute}
+#lever,#crane{inset:auto;will-change:transform}
+#lever{left:12.30769%;top:74.759615%;width:13.53846%;height:12.69231%;transform-origin:50% 96.21%}
+#crane{left:0;top:24.45913%;width:23.076923%;height:21.634615%}
+#toys{inset:0}
+#toys.home{z-index:1}
+#toys canvas.friend{transform-origin:50% 78%;animation:sway 3s ease-in-out infinite alternate;will-change:rotate}
+@keyframes sway{from{rotate:-3deg}to{rotate:3deg}}
+#lift{pointer-events:none}
+@media(prefers-reduced-motion:reduce){#toys canvas.friend{animation:none}}
+#toys canvas{inset:auto;transform:translateZ(0);transition:transform 80ms ease-out;pointer-events:none}
+#toys canvas.picked{transform:translate3d(0,-4%,0) scale(1.075);transition:transform 125ms cubic-bezier(.2,.9,.4,1.55)}
+@media(prefers-reduced-motion:reduce){#toys canvas,#toys canvas.picked{transition:none}}
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overscroll-behavior:none;grid-template: minmax(0,1fr) / minmax(0,1fr);-webkit-text-size-adjust:100%}
+main{width:min(100%,calc((100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*0.5625));width:min(100%,calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*0.5625));-webkit-user-select:none}
+button{touch-action:manipulation}
+#poster{-webkit-user-select:auto;-webkit-touch-callout:default}
+#mute,#close{min-height:38px}
+@supports not (font-size:1cqw){
+ #note,#caption span,#tip{font-size:3.4vw}#caption{font-size:5vw}#actions button{font-size:4vw}#close{font-size:7vw}
+}
+@supports not (rotate:1deg){
+ @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+ #toys canvas.friend.picked{animation:none}
+}
+</style>
+<main><canvas width="936" height="1664" aria-label="点选毛绒或拖动摇杆，按抓取按钮"></canvas>
+<div id="toys" aria-hidden="true" hidden></div><canvas id="lift" width="936" height="1664" hidden aria-hidden="true"></canvas><canvas id="lever" width="176" height="264" aria-hidden="true" hidden></canvas>
+<canvas id="crane" width="216" height="360" aria-hidden="true" hidden></canvas>
+<div hidden id="tip">手指点点毛绒朋友有惊喜哦</div><img id="cover" fetchpriority="high" src="intro.webp" alt="乐梦之境，今天会抓到什么样的快乐？每局三次机会">
+<button id="go" aria-label="开始抓抓！"></button><button hidden id="grab" aria-label="抓"></button>
+<button id="mute" aria-label="关闭声音"></button>
+<div hidden id="overlay"><h2 id="caption"></h2><div id="flip"><img id="front" alt="作品介绍"><img id="back" alt="余月介绍" ></div><button id="close" aria-label="关闭介绍">×</button></div>
+<div hidden id="actions"><img id="poster" alt="快乐收据，可长按保存"><button id="save">保存快乐收据</button><button id="again">再玩一局</button></div>
+<div role="status" hidden id="note"></div></main>
+<script src="rules.js?v=2"></script><script src="music.js?v=5"></script><script src="game.js?v=5"></script></html>
